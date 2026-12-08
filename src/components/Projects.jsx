@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import leehome from "../assets/projects/leehome1.png";
@@ -8,133 +7,85 @@ import studymaterial from "../assets/projects/studymaterial1.png";
 import admindashboard from "../assets/projects/admndashboard4.png";
 import lightstore from "../assets/projects/lightwebsite.png";
 
-
 const projects = [
-   {
-    id: 1,
-    title: "Lee Home Packers and Movers",
-    category: "Web Development",
-    websiteLink: "https://leehomepackers.com",
-    image:leehome,
-  },
-   {
-    id: 2,
-    title: "Pharmaclosing",
-    category: "Web Solutions",
-    websiteLink: "https://pharmaclosing.com/",
-    image: pharmaclosing,
-  },
-  {
-    id: 3,
-    title: "Mlle Skin care website",
-    category: "Web Development",
-    websiteLink: "https://mlle.in/",
-    image: mlle,
-  },
-  {
-    id: 4,
-    title: "Study Material",
-    category: "Web Solution",
-    websiteLink: "https://studymaterial.com",
-    image: studymaterial,
-  },
-  {
-    id: 5,
-    title: "Admin Dashboard",
-    category: "Custom Software",
-    websiteLink: "https://ecommerce.com",
-    image:admindashboard,
-  },
-  {
-    id: 6,
-    title: "Light Store e-commerce website",
-    category: "Web Development",
-    websiteLink: "https://ecommerce.com",
-    image:lightstore,
-  },
+  { id: 1, title: "Lee Home Packers and Movers", category: "Web Development", image: leehome },
+  { id: 2, title: "Pharmaclosing", category: "Web Solutions", image: pharmaclosing },
+  { id: 3, title: "Mlle Skin care website", category: "Web Development", image: mlle },
+  { id: 4, title: "Study Material", category: "Web Solution", image: studymaterial },
+  { id: 5, title: "Admin Dashboard", category: "Custom Software", image: admindashboard },
+  { id: 6, title: "Light Store e-commerce", category: "Web Development", image: lightstore },
 ];
 
 const Projects = () => {
   return (
-    <section className="w-full py-20 px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Heading */}
-        <div className="mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#0086ff]">
-            Featured Projects
-          </h2>
+    <section className="relative overflow-hidden rounded- border border-blue-100 bg-gradient-to-br from-white via-blue-50 to-blue-100 p-5 sm:p-7 shadow-xl">
+      {/* Glow */}
+      <div className="absolute -top-20 -left-16 h-56 w-56 rounded-full bg-blue-200/40 blur-3xl" />
+      <div className="absolute bottom-0 right-0 h-56 w-56 rounded-full bg-sky-200/40 blur-3xl" />
 
-          <div className="w-24 h-1 bg-[#0086ff] rounded-full mt-4"></div>
-
-          <p className="text-gray-600 text-lg mt-6 max-w-3xl leading-8">
-            Here are some of my featured full stack projects including custom
-            software, dashboards, business websites, analytics systems, and
-            scalable web applications developed using modern technologies.
-          </p>
+      <div className="relative z-10">
+        {/* Heading - Chota */}
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-bold tracking-tight text-slate-800">Featured Projects</h2>
+            <p className="mt-1 text-xs text-slate-500">Full stack, dashboards & business websites</p>
+          </div>
+          <Link to="/project" className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700">
+            View All <ArrowUpRight size={14} />
+          </Link>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-10">
-          
+        {/* Grid - Compact Cards */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="group bg-white border-2 border-blue-100 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition duration-500"
+              className="group overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              
-              {/* Image */}
+              {/* Image - Height kam */}
               <div className="relative overflow-hidden">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-[250px] object-cover group-hover:scale-105 transition duration-700"
+                  className="h- w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-
-                {/* Overlay Button */}
-                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition duration-300">
+                <div className="absolute right-2 top-2">
                   <Link
                     to={`/project/${project.id}`}
-                    className="w-11 h-11 rounded-full bg-white text-[#0086ff] flex items-center justify-center hover:bg-[#0086ff] hover:text-white transition"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-blue-600 shadow-sm backdrop-blur transition hover:bg-blue-600 hover:text-white"
                   >
-                    <ArrowUpRight size={18} />
+                    <ArrowUpRight size={14} />
                   </Link>
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="p-7">
-                <span className="text-sm font-semibold tracking-wide uppercase text-[#0086ff]">
+              {/* Content - Padding kam */}
+              <div className="p-3.5">
+                <span className="text- font-semibold uppercase tracking-widest text-blue-600">
                   {project.category}
                 </span>
-
-                <h3 className="text-2xl font-bold text-gray-800 mt-3 leading-8">
+                <h3 className="mt-1 line-clamp-1 text- font-semibold leading-5 text-slate-800">
                   {project.title}
                 </h3>
 
-                {/* Button */}
-                <div className="mt-7">
-                  <Link
-                    to={`/project/${project.id}`}
-                    className="inline-flex items-center gap-2 bg-[#0086ff] text-white px-6 py-3 rounded-full font-semibold hover:bg-[#005fcc] transition duration-300"
-                  >
-                    View Details
-                    <ArrowUpRight size={18} />
-                  </Link>
-                </div>
+                <Link
+                  to={`/project/${project.id}`}
+                  className="mt-3 inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1.5 text- font-semibold text-blue-600 transition hover:bg-blue-600 hover:text-white"
+                >
+                  View Details <ArrowUpRight size={12} />
+                </Link>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom Button */}
-        <div className="mt-20 text-center">
+        {/* Mobile View All */}
+        <div className="mt-6 text-center sm:hidden">
           <Link
             to="/project"
-            className="inline-flex items-center gap-3 bg-[#0086ff] text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#005fcc] shadow-lg hover:shadow-2xl transition duration-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-2.5 text-xs font-semibold text-white shadow-lg"
           >
-            View All Projects
-            <ArrowUpRight size={20} />
+            View All Projects <ArrowUpRight size={14} />
           </Link>
         </div>
       </div>

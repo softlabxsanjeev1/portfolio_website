@@ -2,206 +2,175 @@ import React from "react";
 import leehome from "../assets/company/leehomepackersandmovers.jpeg";
 import softlabx from "../assets/company/softlax.jpeg";
 import arcoders from "../assets/company/arcoders.jpeg";
+import rancholabs from "../assets/company/rancholabs.png";
+
+const experiences = [
+  {
+    id: 1,
+    company: "RanchoLabs",
+    location: "Vidya Devi Jindal School, Hisar",
+    role: "Robotics Instructor",
+    duration: "Present",
+    image: rancholabs,
+    description:
+      "Working as a Robotics Instructor at Vidya Devi Jindal School through RanchoLabs, focusing on robotics education, practical learning, and technology innovation. Developing and guiding students through hands-on projects using microcontrollers, embedded systems, sensors, and electronic components. Working on innovative projects that solve real-world problems, along with designing and developing robotics models for school-level competitions and exhibitions.",
+    skills: [
+      "Robotics & Automation",
+      "Arduino & ESP32",
+      "Microcontrollers",
+      "Embedded Systems",
+      "IoT Projects",
+      "Sensors & Actuators",
+      "Project Development",
+      "Competition Projects",
+    ],
+  },
+  {
+    id: 2,
+    company: "Arcoders",
+    role: "Software Developer",
+    duration: "02-2025 to 05-2026",
+    image: arcoders,
+    description:
+      "Building modern full-stack applications, custom software systems, and business websites. Worked on scalable dashboards, analytics platforms, admin panels, and custom business solutions for multiple industries.",
+    skills: [
+      "MERN Stack",
+      "Team Leadership",
+      "Problem Solving",
+      "Custom Software",
+    ],
+  },
+  {
+    id: 3,
+    company: "Lehhome Packers & Movers",
+    role: "Software Developer",
+    duration: "10-2024 to 01-2025",
+    image: leehome,
+    description:
+      "Developed and maintained business management software, quotation systems, CRM tools, and operational dashboards to improve workflow efficiency and business automation.",
+    skills: ["React.js", "Node.js", "CRM", "Dashboard Development"],
+  },
+  {
+    id: 4,
+    company: "Softlabx",
+    role: "Software Development Intern",
+    duration: "10-2022 to 06-2024",
+    image: softlabx,
+    description:
+      "Started my professional development journey as a software development intern, working on frontend and backend applications, APIs, dashboards, and real-world business projects using modern JavaScript technologies.",
+    skills: ["JavaScript", "React.js", "Node.js", "MongoDB"],
+  },
+];
 
 const Experience = () => {
   return (
-    <section className="w-full py-24 px-6 bg-gradient-to-b from-white via-blue-50 to-sky-100 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        
+    <section className="w-full py-16 px-5 md:px-8 bg-gradient-to-b from-white via-blue-50 to-sky-100 overflow-hidden">
+      <div className="max-w-6xl mx-auto">
+
         {/* Heading */}
-        <div className="mb-16">
-          <h2 className="text-5xl md:text-6xl font-extrabold text-[#0047b3]">
+        <div className="mb-10">
+          <h2 className="text-3xl md:text-4xl font-semibold text-[#0047b3]">
             Experience
           </h2>
 
-          <div className="w-28 h-1.5 bg-gradient-to-r from-[#0047b3] to-[#0086ff] rounded-full mt-5 shadow-md"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#0047b3] to-[#0086ff] rounded-full mt-4"></div>
 
-          <p className="text-gray-700 text-lg mt-7 max-w-4xl leading-9">
-            I have 4+ years of experience in developing modern MERN Stack
-            applications, custom software systems, analytics tools, and
-            dashboards. My focus is always on creating scalable, maintainable,
-            and user-friendly applications with strong problem-solving
-            approaches and optimized performance.
+          <p className="text-gray-600 text-sm md:text-base mt-5 max-w-3xl leading-7">
+            Professional experience in software development, robotics,
+            embedded systems, automation, and technology innovation.
           </p>
         </div>
 
         {/* Experience Cards */}
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-5">
 
-          {/* Arcoders */}
-          <div className="relative group bg-white/70 backdrop-blur-xl border border-white/40 rounded-[32px] p-8 overflow-hidden shadow-[0_15px_50px_rgba(0,134,255,0.08)] hover:shadow-[0_20px_70px_rgba(0,71,179,0.18)] transition-all duration-500">
-            
-            {/* Glow */}
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-[#0086ff]/20 to-[#0047b3]/10 rounded-full blur-3xl"></div>
+          {experiences.map((item) => (
+            <div
+              key={item.id}
+              className="relative group bg-white/85 backdrop-blur-lg border border-blue-100 rounded-2xl p-5 md:p-6 overflow-hidden shadow-sm hover:shadow-lg hover:border-blue-200 transition-all duration-300"
+            >
 
-            <div className="relative z-10 flex flex-col md:flex-row gap-8">
-              
-              {/* Logo */}
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px] shadow-lg">
-                <div className="w-full h-full rounded-3xl bg-white flex items-center justify-center overflow-hidden">
-                  <img
-                    src={arcoders}
-                    alt="Arcoders"
-                    className="w-16 h-16 object-contain"
-                  />
+              {/* Hover Glow */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100/50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
+
+              <div className="relative z-10 flex flex-col sm:flex-row gap-5">
+
+                {/* Company Logo */}
+                <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px]">
+                  <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center overflow-hidden">
+
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.company}
+                        className="w-12 h-12 object-contain"
+                      />
+                    ) : (
+                      <span className="text-2xl font-semibold text-[#0057b8]">
+                        R
+                      </span>
+                    )}
+
+                  </div>
                 </div>
-              </div>
 
-              {/* Content */}
-              <div className="flex-1">
-                
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                  
-                  <div>
-                    <p className="text-sm uppercase tracking-wider text-gray-500 mb-2">
-                      Company Name
-                    </p>
+                {/* Content */}
+                <div className="flex-1 min-w-0">
 
-                    <h3 className="text-3xl font-extrabold text-[#003380]">
-                      Arcoders
-                    </h3>
+                  {/* Company and Duration */}
+                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
 
-                    <span className="inline-block mt-3 bg-gradient-to-r from-[#0047b3] to-[#0086ff] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md">
-                      Software Developer
+                    <div>
+                      <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">
+                        Company
+                      </p>
+
+                      <h3 className="text-lg md:text-xl font-semibold text-[#003380]">
+                        {item.company}
+                      </h3>
+
+                      {item.location && (
+                        <p className="text-sm text-gray-500 mt-1">
+                          {item.location}
+                        </p>
+                      )}
+
+                      <span className="inline-block mt-2 px-3 py-1 rounded-full bg-blue-50 text-[#0057b8] text-xs font-medium">
+                        {item.role}
+                      </span>
+                    </div>
+
+                    <span className="bg-blue-50 border border-blue-100 text-[#0047b3] px-4 py-2 rounded-xl text-xs font-medium w-fit shrink-0">
+                      {item.duration}
                     </span>
+
                   </div>
 
-                  <span className="bg-white border border-blue-100 text-[#0047b3] px-6 py-3 rounded-2xl text-sm font-bold shadow-md w-fit">
-                    02-2025 to 05-2026
-                  </span>
-                </div>
+                  {/* Description */}
+                  <p className="text-gray-600 mt-4 text-sm leading-7">
+                    {item.description}
+                  </p>
 
-                <p className="text-gray-600 mt-6 leading-8 text-lg">
-                  Building modern full stack applications, custom software
-                  systems, and business websites through Arcoders. Worked on
-                  scalable dashboards, analytics platforms, admin panels, and
-                  custom business solutions for multiple industries.
-                </p>
-
-                {/* Skills */}
-                <div className="flex flex-wrap gap-3 mt-6">
-                  <span className="bg-blue-50 border border-blue-100 px-4 py-2 rounded-full text-sm font-medium text-[#005fcc]">
-                    MERN Stack
-                  </span>
-
-                  <span className="bg-blue-50 border border-blue-100 px-4 py-2 rounded-full text-sm font-medium text-[#005fcc]">
-                    Team Leadership
-                  </span>
-
-                  <span className="bg-blue-50 border border-blue-100 px-4 py-2 rounded-full text-sm font-medium text-[#005fcc]">
-                    Problem Solving
-                  </span>
-
-                  <span className="bg-blue-50 border border-blue-100 px-4 py-2 rounded-full text-sm font-medium text-[#005fcc]">
-                    Custom Software
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Lehhome */}
-          <div className="relative group bg-white/70 backdrop-blur-xl border border-white/40 rounded-[32px] p-8 overflow-hidden shadow-[0_15px_50px_rgba(0,134,255,0.08)] hover:shadow-[0_20px_70px_rgba(0,71,179,0.18)] transition-all duration-500">
-            
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-cyan-400/20 to-blue-600/10 rounded-full blur-3xl"></div>
-
-            <div className="relative z-10 flex flex-col md:flex-row gap-8">
-              
-              {/* Logo */}
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px] shadow-lg">
-                <div className="w-full h-full rounded-3xl bg-white flex items-center justify-center overflow-hidden">
-                  <img
-                    src={leehome}
-                    alt="Lehhome Packers and Movers"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-1">
-                
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                  
-                  <div>
-                    <p className="text-sm uppercase tracking-wider text-gray-500 mb-2">
-                      Company Name
-                    </p>
-
-                    <h3 className="text-3xl font-extrabold text-[#003380]">
-                      Lehhome Packers & Movers
-                    </h3>
-
-                    <span className="inline-block mt-3 bg-gradient-to-r from-[#0047b3] to-[#0086ff] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md">
-                      Software Developer
-                    </span>
+                  {/* Skills */}
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    {item.skills?.map((skill, index) => (
+                      <span
+                        key={index}
+                        className="bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-full text-xs font-medium text-gray-600 hover:bg-blue-50 hover:border-blue-200 hover:text-[#0057b8] transition-colors"
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
 
-                  <span className="bg-white border border-blue-100 text-[#0047b3] px-6 py-3 rounded-2xl text-sm font-bold shadow-md w-fit">
-                    10-2024 to 01-2025
-                  </span>
                 </div>
-
-                <p className="text-gray-600 mt-6 leading-8 text-lg">
-                  Developed and maintained business management software,
-                  quotation systems, CRM tools, and operational dashboards to
-                  improve workflow efficiency and business automation.
-                </p>
               </div>
+
+              {/* Bottom Border */}
+              <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#0047b3] via-[#0086ff] to-cyan-400 opacity-0 group-hover:opacity-100 transition duration-300"></div>
+
             </div>
-          </div>
-
-          {/* Softlabx */}
-          <div className="relative group bg-white/70 backdrop-blur-xl border border-white/40 rounded-[32px] p-8 overflow-hidden shadow-[0_15px_50px_rgba(0,134,255,0.08)] hover:shadow-[0_20px_70px_rgba(0,71,179,0.18)] transition-all duration-500">
-            
-            <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-[#0086ff]/20 to-[#0047b3]/10 rounded-full blur-3xl"></div>
-
-            <div className="relative z-10 flex flex-col md:flex-row gap-8">
-              
-              {/* Logo */}
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px] shadow-lg">
-                <div className="w-full h-full rounded-3xl bg-white flex items-center justify-center overflow-hidden">
-                  <img
-                    src={softlabx}
-                    alt="Softlabx"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-1">
-                
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                  
-                  <div>
-                    <p className="text-sm uppercase tracking-wider text-gray-500 mb-2">
-                      Company Name
-                    </p>
-
-                    <h3 className="text-3xl font-extrabold text-[#003380]">
-                      Softlabx
-                    </h3>
-
-                    <span className="inline-block mt-3 bg-gradient-to-r from-[#0047b3] to-[#0086ff] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md">
-                      Software Development Intern
-                    </span>
-                  </div>
-
-                  <span className="bg-white border border-blue-100 text-[#0047b3] px-6 py-3 rounded-2xl text-sm font-bold shadow-md w-fit">
-                    10-2022 to 06-2024
-                  </span>
-                </div>
-
-                <p className="text-gray-600 mt-6 leading-8 text-lg">
-                  Started my professional development journey as a software
-                  development intern where I worked on frontend and backend
-                  applications, APIs, dashboards, and real-world business
-                  projects using modern JavaScript technologies.
-                </p>
-              </div>
-            </div>
-          </div>
+          ))}
 
         </div>
       </div>

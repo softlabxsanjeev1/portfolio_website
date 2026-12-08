@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Image as ImageIcon, PlayCircle } from "lucide-react";
 
-// Import Images
+// Tere Images
 import presentation1 from "../assets/gallary/img1.jpeg";
 import presentation2 from "../assets/gallary/img2.jpeg";
 import presentation3 from "../assets/gallary/img3.jpeg";
@@ -13,148 +13,172 @@ import presentation8 from "../assets/gallary/img8.jpeg";
 import presentation9 from "../assets/gallary/img9.jpeg";
 import presentation10 from "../assets/gallary/img10.jpeg";
 
+const galleryItems = [
+  {
+    src: presentation1,
+    quote: "I am happy to share and present a software in my college.",
+  },
+  {
+    src: presentation2,
+    quote: "These presentation moments represent my journey of sharing ideas and innovative solutions.",
+  },
+  {
+    src: presentation3,
+    quote: "Discussing development strategies for modern digital products and software systems.",
+  },
+  {
+    src: presentation4,
+    quote: "Working on full stack applications, business software and scalable web solutions.",
+  },
+  {
+    src: presentation5,
+    quote: "Presentations focus on problem-solving approaches and software architecture.",
+  },
+  {
+    src: presentation6,
+    quote: "Sharing development strategies and modern software solutions with teams.",
+  },
+  {
+    src: presentation7,
+    quote: "Collaborating with teams and clients to deliver high-quality digital experiences.",
+  },
+  {
+    src: presentation8,
+    quote: "Building scalable solutions that help businesses improve efficiency and growth.",
+  },
+  {
+    src: presentation9,
+    quote: "Technical presentations on modern web technologies and team collaboration.",
+  },
+  {
+    src: presentation10,
+    quote: "Showcasing development journey through presentations and live project demos.",
+  },
+];
 
-const Imagegalary = () => {
-  const images = [
-    presentation1,
-    presentation2,
-    presentation3,
-    presentation4,
-    presentation5,
-    presentation6,
-    presentation7,
-    presentation8,
-    presentation9,
-    presentation10,
-  ];
+function Imagegalary() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const currentItem = galleryItems[currentIndex];
 
-  const [currentImage, setCurrentImage] = useState(0);
-
-  const nextImage = () => {
-    setCurrentImage((prev) =>
-      prev === images.length - 1 ? 0 : prev + 1
-    );
-  };
-
-  const prevImage = () => {
-    setCurrentImage((prev) =>
-      prev === 0 ? images.length - 1 : prev - 1
-    );
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % galleryItems.length);
   };
 
   return (
-    <section className="w-full py-20 px-6 bg-white border-t border-blue-100 overflow-hidden">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
-        
-        {/* Left Side - Image Slider */}
-        <div className="relative">
-          
-          {/* Image */}
-          <div className="relative overflow-hidden rounded-[30px] border-2 border-blue-100 shadow-xl bg-blue-50 min-h-[500px] flex items-center justify-center">
-            
-            {images[currentImage] ? (
-              <img
-                src={images[currentImage]}
-                alt="Presentation"
-                className="w-full h-[500px] object-cover transition duration-500"
-                onError={(e) => {
-                  e.target.style.display = "none";
-                }}
-              />
-            ) : (
-              <div className="text-center px-6">
-                <p className="text-xl font-semibold text-[#0086ff]">
-                  Image Not Available
-                </p>
+    <section
+      id="imagegallery"
+      className="relative overflow-hidden rounded- border border-blue-100 bg-gradient-to-br from-white via-blue-50 to-blue-100 p-5 sm:p-8 shadow-xl"
+    >
+      {/* Background Glow */}
+      <div className="absolute -top-20 -left-16 h-64 w-64 rounded-full bg-blue-200/40 blur-3xl" />
+      <div className="absolute bottom-0 right-0 h-64 w-64 rounded-full bg-sky-200/40 blur-3xl" />
 
-                <p className="text-gray-500 mt-2">
-                  Please add image in assets folder
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Buttons */}
-          <div className="flex items-center justify-center gap-5 mt-8">
-            
-            {/* Previous */}
-            <button
-              onClick={prevImage}
-              className="w-14 h-14 rounded-full bg-[#0086ff] text-white flex items-center justify-center hover:bg-[#005fcc] transition duration-300 shadow-lg"
-            >
-              <ChevronLeft size={28} />
-            </button>
-
-            {/* Next */}
-            <button
-              onClick={nextImage}
-              className="w-14 h-14 rounded-full bg-[#0086ff] text-white flex items-center justify-center hover:bg-[#005fcc] transition duration-300 shadow-lg"
-            >
-              <ChevronRight size={28} />
-            </button>
-          </div>
+      {/* HEADING */}
+      <div className="relative z-10 mb-8 flex items-center gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100">
+          <ImageIcon className="h-5 w-5 text-blue-600" />
         </div>
-
-        {/* Right Side - Text */}
         <div>
-          
-          <h2 className="text-4xl md:text-5xl font-bold text-[#0086ff]">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-800">
             Presentation & Work Showcase
           </h2>
-
-          <div className="w-24 h-1 bg-[#0086ff] rounded-full mt-4 mb-8"></div>
-
-          <p className="text-xl text-gray-700 leading-10 mb-8 font-medium italic">
-            "I am happy to share and present a software in my college."
+          <p className="mt-1 text-sm text-slate-600">
+            Explore presentation, projects and work showcase.
           </p>
+        </div>
+      </div>
 
-          <p className="text-lg text-gray-700 leading-9 mb-6">
-            These presentation moments represent my journey of sharing ideas,
-            discussing innovative solutions, and presenting development
-            strategies for modern digital products and software systems.
-          </p>
+      {/* MAIN LAYOUT */}
+      <div className="relative z-10 grid items-center gap-8 lg:grid-cols-2">
+        {/* LEFT SIDE */}
+        <div className="w-full">
+          <div className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-lg">
+            <img
+              src={currentItem.src}
+              alt="Presentation"
+              className="h- w-full object-cover transition duration-500 group-hover:scale-105"
+            />
 
-          <p className="text-lg text-gray-700 leading-9 mb-6">
-            I regularly work on full stack applications, business software,
-            dashboards, and scalable web solutions while collaborating with
-            teams and clients to deliver high-quality digital experiences.
-          </p>
+            {/* Badge - Same as upper */}
+            <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-blue-200 bg-white/90 px-4 py-2 shadow-md backdrop-blur-xl">
+              <PlayCircle className="h-4 w-4 text-blue-600" />
+              <span className="text-sm font-medium text-slate-700">
+                Presentation
+              </span>
+            </div>
+          </div>
 
-          <p className="text-lg text-gray-700 leading-9">
-            My presentations focus on problem-solving approaches, software
-            architecture, modern web technologies, and building scalable
-            solutions that help businesses improve efficiency and growth.
-          </p>
-
-          {/* Small Highlights */}
-          <div className="grid sm:grid-cols-2 gap-5 mt-10">
-            
-            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5">
-              <h3 className="text-xl font-bold text-[#005fcc] mb-2">
-                Technical Presentations
-              </h3>
-
-              <p className="text-gray-600 leading-7">
-                Sharing development strategies and modern software solutions.
-              </p>
+          {/* Dots + Button - Same as upper */}
+          <div className="mt-5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              {galleryItems.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`transition-all duration-300 ${
+                    currentIndex === index
+                      ? "h-3 w-8 rounded-full bg-blue-600"
+                      : "h-3 w-3 rounded-full bg-slate-300 hover:bg-blue-400"
+                  }`}
+                />
+              ))}
             </div>
 
-            <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5">
-              <h3 className="text-xl font-bold text-[#005fcc] mb-2">
-                Team Collaboration
-              </h3>
-
-              <p className="text-gray-600 leading-7">
-                Working closely with teams and clients for successful projects.
-              </p>
-            </div>
-
+            <button
+              onClick={handleNext}
+              className="rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition duration-300 hover:scale-105"
+            >
+              Next Showcase
+            </button>
           </div>
         </div>
 
+        {/* RIGHT SIDE - Same UI, Content Tera */}
+        <div className="w-full">
+          <div className="rounded-3xl border border-blue-100 bg-white p-7 shadow-lg">
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-blue-700">
+              About My Work
+            </span>
+
+            <h3 className="mt-5 text-3xl font-bold leading-snug text-slate-800">
+              Presentation & Work Showcase
+            </h3>
+
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              These presentation moments represent my journey of sharing ideas,
+              discussing innovative solutions, and presenting development
+              strategies for modern digital products and software systems.
+            </p>
+
+            {/* CURRENT QUOTE - Image ke sath change hoga */}
+            <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
+              <p className="text-sm leading-7 text-slate-700 italic">
+                "{currentItem.quote}"
+              </p>
+            </div>
+
+            {/* STATS - Same UI */}
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-5 text-center">
+                <h4 className="text-2xl font-bold text-slate-800">10+</h4>
+                <p className="mt-1 text-sm text-slate-600">Presentations</p>
+              </div>
+
+              <div className="rounded-2xl border border-sky-100 bg-sky-50 px-4 py-5 text-center">
+                <h4 className="text-2xl font-bold text-slate-800">Full Stack</h4>
+                <p className="mt-1 text-sm text-slate-600">Development</p>
+              </div>
+
+              <div className="rounded-2xl border border-blue-100 bg-white px-4 py-5 text-center">
+                <h4 className="text-2xl font-bold text-slate-800">Team Work</h4>
+                <p className="mt-1 text-sm text-slate-600">Collaboration</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
-};
+}
 
 export default Imagegalary;

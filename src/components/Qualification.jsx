@@ -1,3 +1,4 @@
+
 import React from "react";
 
 // University Images
@@ -38,70 +39,70 @@ const Qualification = () => {
   ];
 
   return (
-    <section className="w-full py-24 px-6 bg-gradient-to-b from-white via-blue-50 to-sky-100 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        
+    <section className="w-full py-16 px-5 md:px-8 bg-gradient-to-b from-white via-blue-50 to-sky-100 overflow-hidden">
+      <div className="max-w-6xl mx-auto">
+
         {/* Heading */}
-        <div className="mb-16">
-          <h2 className="text-5xl md:text-6xl font-extrabold text-[#0047b3]">
+        <div className="mb-10">
+          <h2 className="text-3xl md:text-4xl font-semibold text-[#0047b3]">
             Qualifications
           </h2>
 
-          <div className="w-28 h-1.5 bg-gradient-to-r from-[#0047b3] to-[#0086ff] rounded-full mt-5 shadow-md"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#0047b3] to-[#0086ff] rounded-full mt-4"></div>
 
-          <p className="text-gray-700 text-lg mt-7 max-w-3xl leading-9">
+          <p className="text-gray-600 text-sm md:text-base mt-5 max-w-2xl leading-7">
             My academic journey and educational background in computer science,
             software development, and technology innovation.
           </p>
         </div>
 
         {/* Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          
+        <div className="grid md:grid-cols-2 gap-5">
+
           {qualifications.map((item) => (
             <div
               key={item.id}
-              className="relative group bg-white/70 backdrop-blur-xl border border-white/40 rounded-[32px] p-7 overflow-hidden shadow-[0_15px_50px_rgba(0,134,255,0.08)] hover:shadow-[0_20px_70px_rgba(0,71,179,0.18)] transition-all duration-500"
+              className="relative group bg-white/80 backdrop-blur-lg border border-blue-100 rounded-2xl p-5 overflow-hidden shadow-sm hover:shadow-lg hover:border-blue-200 transition-all duration-300"
             >
-              
-              {/* Glow Effect */}
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-[#0086ff]/20 to-[#0047b3]/10 rounded-full blur-3xl"></div>
 
-              <div className="relative z-10 flex flex-col sm:flex-row items-start gap-6">
-                
+              {/* Glow Effect */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100/50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
+
+              <div className="relative z-10 flex items-center gap-5">
+
                 {/* Image */}
-                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px] shadow-lg">
-                  <div className="w-full h-full rounded-3xl bg-white flex items-center justify-center overflow-hidden">
+                <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#0047b3] to-[#0086ff] p-[2px]">
+                  <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="w-16 h-16 object-contain"
+                      className="w-12 h-12 object-contain"
                     />
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="flex-1">
-                  
+                <div className="flex-1 min-w-0">
+
                   {/* Label */}
-                  <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0047b3] to-[#0086ff] text-white text-xs font-bold tracking-wide shadow-md">
+                  <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#0057b8] text-[11px] font-medium">
                     {item.year}
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-2xl font-extrabold text-[#003380] mt-5 leading-snug">
+                  <h3 className="text-base md:text-lg font-medium text-[#003380] mt-3 leading-snug">
                     {item.title}
                   </h3>
 
                   {/* University */}
-                  <p className="text-gray-600 mt-3 text-lg leading-8">
+                  <p className="text-gray-500 mt-2 text-sm leading-6">
                     {item.university}
                   </p>
                 </div>
               </div>
 
               {/* Bottom Border Effect */}
-              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-[#0047b3] via-[#0086ff] to-cyan-400 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+              <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#0047b3] via-[#0086ff] to-cyan-400 opacity-0 group-hover:opacity-100 transition duration-300"></div>
             </div>
           ))}
 

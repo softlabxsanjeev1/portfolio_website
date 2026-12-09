@@ -2,7 +2,7 @@ import React from "react";
 import Aboutus from "../components/Aboutus";
 import Experience from "../components/Experience";
 import Skills from "../components/Skills";
-import Projects from "../components/Projects";
+// import Projects from "../components/Projects";
 import Contactus from "../components/Contactus";
 import Qualification from "../components/Qualification";
 import Imagegalary from "../components/Imagegalary";
@@ -27,9 +27,9 @@ const Home = () => {
     <section id="skills">
       <Skills />
     </section>
-    <section id="projects">
+    {/* <section id="projects">
       <Projects />
-    </section>
+    </section> */}
     <section id="imagegallery">
       <Imagegalary />
     </section>

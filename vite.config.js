@@ -1,32 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    ViteImageOptimizer({
-      png: {
-        quality: 70,
-      },
-      jpeg: {
-        quality: 70,
-      },
-      jpg: {
-        quality: 70,
-      },
-      webp: {
-        lossless: false,
-        quality: 75,
-      },
-      avif: {
-        lossless: false,
-        quality: 65,
-      },
-    }),
-  ],
+  plugins: [react()],
+  base: "/portfolio_website/",
   build: {
+    outDir: "dist",
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
       output: {
@@ -38,8 +18,4 @@ export default defineConfig({
       },
     },
   },
-  // base: "/portfolio_website/",
-  // build: {
-  //   outDir: "./docs",
-  // },
 });

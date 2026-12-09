@@ -153,7 +153,7 @@ function Imagegalary() {
             {/* CURRENT QUOTE - Image ke sath change hoga */}
             <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
               <p className="text-sm leading-7 text-slate-700 italic">
-                "{currentItem.quote}"
+                &quot;{currentItem.quote}&quot;
               </p>
             </div>
 

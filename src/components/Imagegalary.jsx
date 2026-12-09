@@ -2,57 +2,57 @@ import { useState } from "react";
 import { Image as ImageIcon, PlayCircle } from "lucide-react";
 
 // Tere Images
-import presentation1 from "../assets/gallary/img1.jpeg";
-import presentation2 from "../assets/gallary/img2.jpeg";
-import presentation3 from "../assets/gallary/img3.jpeg";
-import presentation4 from "../assets/gallary/img4.jpeg";
-import presentation5 from "../assets/gallary/img5.jpeg";
-import presentation6 from "../assets/gallary/img6.jpeg";
-import presentation7 from "../assets/gallary/img7.jpeg";
-import presentation8 from "../assets/gallary/img8.jpeg";
-import presentation9 from "../assets/gallary/img9.jpeg";
-import presentation10 from "../assets/gallary/img10.jpeg";
+import presentation1 from "../assets/gallary/exhibitionimages/img2.jpeg";
+import presentation2 from "../assets/gallary/exhibitionimages/img3.jpeg";
+import presentation3 from "../assets/gallary/exhibitionimages/img1.jpeg";
+import presentation4 from "../assets/gallary/exhibitionimages/img4.jpeg";
+import presentation5 from "../assets/gallary/img1.jpeg";
+import presentation6 from "../assets/gallary/img2.jpeg";
+import presentation7 from "../assets/gallary/img3.jpeg";
+import presentation8 from "../assets/gallary/img4.jpeg";
+import presentation9 from "../assets/gallary/img5.jpeg";
+import presentation10 from "../assets/gallary/img6.jpeg";
 
 const galleryItems = [
+ {
+  src: presentation1,
+  quote: "I was happy to share and present as a part of the Science Exhibition at Vidya Devi Jindal School.",
+},
+{
+  src: presentation2,
+  quote: "Being a part of the Science Exhibition at Vidya Devi Jindal School was a great experience of sharing ideas and innovative solutions.",
+},
   {
-    src: presentation1,
-    quote: "I am happy to share and present a software in my college.",
-  },
+  src: presentation3,
+  quote: "Introducing my product to farmers, discussing its features and how it can bring innovation to agriculture.",
+},
+{
+  src: presentation4,
+  quote: "These are all my 3D printed models, presented as part of the Science Exhibition at Vidya Devi Jindal School.",
+},
   {
-    src: presentation2,
-    quote: "These presentation moments represent my journey of sharing ideas and innovative solutions.",
-  },
-  {
-    src: presentation3,
-    quote: "Discussing development strategies for modern digital products and software systems.",
-  },
-  {
-    src: presentation4,
+    src: presentation5,
     quote: "Working on full stack applications, business software and scalable web solutions.",
   },
   {
-    src: presentation5,
+    src: presentation6,
     quote: "Presentations focus on problem-solving approaches and software architecture.",
   },
   {
-    src: presentation6,
+    src: presentation7,
     quote: "Sharing development strategies and modern software solutions with teams.",
   },
   {
-    src: presentation7,
+    src: presentation8,
     quote: "Collaborating with teams and clients to deliver high-quality digital experiences.",
   },
   {
-    src: presentation8,
+    src: presentation9,
     quote: "Building scalable solutions that help businesses improve efficiency and growth.",
   },
   {
-    src: presentation9,
-    quote: "Technical presentations on modern web technologies and team collaboration.",
-  },
-  {
     src: presentation10,
-    quote: "Showcasing development journey through presentations and live project demos.",
+    quote: "Technical presentations on modern web technologies and team collaboration.",
   },
 ];
 
